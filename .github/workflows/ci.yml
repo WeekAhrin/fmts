@@ -10,10 +10,19 @@ permissions:
 
 jobs:
   build-and-test:
+    name: Build & Test (${{ matrix.label }})
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, macos-15-intel, windows-latest]
+        include:
+          - label: Linux x64
+            os: ubuntu-latest
+          - label: macOS Apple Silicon arm64
+            os: macos-15
+          - label: macOS Intel x86_64
+            os: macos-15-intel
+          - label: Windows MSVC x64
+            os: windows-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,6 +39,7 @@ jobs:
         run: ctest --test-dir build -C Release --output-on-failure
 
   format-and-standards:
+    name: Format & Standards (clang-format, C++20/23/26)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,7 +47,7 @@ jobs:
           persist-credentials: false
 
       - name: Install clang-format
-        run: sudo apt-get update && sudo apt-get install -y clang-format
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-format
 
       - name: Check formatting
         run: clang-format --dry-run --Werror include/fmts/*.hpp tests/*.cpp
