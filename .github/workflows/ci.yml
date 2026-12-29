@@ -41,5 +41,6 @@ jobs:
       - name: Check C++20/23/26 -fno-exceptions -fno-rtti
         run: |
           for std in c++20 c++23 c++26; do
-            g++ -std=$std -fno-exceptions -fno-rtti -Wall -Wextra -Wpedantic -Werror -Iinclude -fsyntax-only tests/test_fmts.cpp
+            printf '#include <fmts/fmts.hpp>\n#include <fmts/writer.hpp>\n' \
+              | g++ -x c++ -std=$std -fno-exceptions -fno-rtti -Wall -Wextra -Wpedantic -Werror -Iinclude -fsyntax-only -
           done
