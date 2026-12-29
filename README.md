@@ -1,6 +1,6 @@
 # fmts
 
-[![CI](https://github.com/reflet-cpp/fmts/actions/workflows/ci.yml/badge.svg)](https://github.com/reflet-cpp/fmts/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/reflet-cpp/fmts/badge)](https://scorecard.dev/viewer/?uri=github.com/reflet-cpp/fmts) [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/WeekAhrin/fmts/actions/workflows/ci.yml/badge.svg)](https://github.com/WeekAhrin/fmts/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/WeekAhrin/fmts/badge)](https://scorecard.dev/viewer/?uri=github.com/WeekAhrin/fmts) [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Header-only C++20/23/26 library for reading and writing `.fmts` v1 MTSDF font atlas blobs with zero-allocation lookups and alignment-safe parsing.
 
