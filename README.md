@@ -23,6 +23,8 @@ ctest --test-dir build --output-on-failure
 2. `GlyphMetric[glyph_count]` (40 bytes each): `code_point`, `uv[4]`, `bearing_x`, `bearing_y`, `width`, `height`, `advance`.
 3. `uint8_t rgba8_pixels[atlas_width * atlas_height * 4]`.
 
+Font atlases in `.fmts` format are compiled offline by `refletc` in `reflet-buildtools`.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
